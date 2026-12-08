@@ -1,7 +1,8 @@
 import { AudioLines, Globe, Plus } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { api, displayTitle, type BriefSummary, type Health } from "./api";
+import { api, DEMO, displayTitle, REPO_URL, type BriefSummary, type Health } from "./api";
 import BriefView from "./BriefView";
+import DemoStart from "./DemoStart";
 import NewBrief from "./NewBrief";
 
 const idFromHash = () => window.location.hash.match(/^#\/brief\/(\w+)/)?.[1] ?? null;
@@ -45,8 +46,8 @@ export default function App() {
           DeepDive AI
         </a>
         <button className="button primary" onClick={() => openBrief(null)}>
-          <Plus aria-hidden="true" size={18} />
-          New brief
+          {!DEMO && <Plus aria-hidden="true" size={18} />}
+          {DEMO ? "Home" : "New brief"}
         </button>
         {briefs.length === 0 ? (
           <p className="muted">Briefs you create are kept here.</p>
@@ -78,10 +79,17 @@ export default function App() {
             ))}
           </ul>
         )}
+        {DEMO && (
+          <p className="demo-note">
+            Demo with saved sample results. <a href={REPO_URL}>Get the code on GitHub</a>
+          </p>
+        )}
       </nav>
 
       {selected ? (
         <BriefView key={selected} id={selected} onChange={refresh} />
+      ) : DEMO ? (
+        <DemoStart />
       ) : (
         <NewBrief health={health} />
       )}

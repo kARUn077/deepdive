@@ -89,7 +89,14 @@ const json = (body: unknown): RequestInit => ({
   body: JSON.stringify(body),
 });
 
-export const api = {
+/** The hosted demo has no server: it shows saved sample briefs and creates nothing. */
+export const DEMO = import.meta.env.MODE === "demo";
+export const REPO_URL = "https://github.com/kARUn077/deepdive";
+
+const samples = () => import("./demo.json").then((m) => m.default as unknown as Brief[]);
+const unavailable = () => Promise.reject(new Error("The demo cannot do this. Run the app from GitHub."));
+
+const server = {
   health: () => request<Health>("/health"),
   list: () => request<BriefSummary[]>("/briefs"),
   get: (id: string) => request<Brief>(`/briefs/${id}`),
@@ -104,3 +111,21 @@ export const api = {
     request<{ text: string; citations: Citation[] }>(`/briefs/${id}/questions`, json({ question })),
   remove: (id: string) => request<void>(`/briefs/${id}`, { method: "DELETE" }),
 };
+
+const demo: typeof server = {
+  health: () => Promise.resolve({ gemini: true, tavily: true }),
+  list: samples,
+  get: (id) =>
+    samples().then((all) => {
+      const brief = all.find((b) => b.id === id);
+      if (!brief) throw new Error("That sample does not exist.");
+      return brief;
+    }),
+  research: unavailable,
+  link: unavailable,
+  upload: unavailable,
+  ask: unavailable,
+  remove: unavailable,
+};
+
+export const api = DEMO ? demo : server;

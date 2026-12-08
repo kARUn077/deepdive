@@ -1,6 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import { api, type Brief } from "./api";
+import { api, DEMO, REPO_URL, type Brief } from "./api";
 import Prose from "./Prose";
 
 interface Props {
@@ -86,6 +86,12 @@ export default function Ask({ brief, onAnswered, onCite }: Props) {
         <div ref={end} />
       </div>
 
+      {DEMO ? (
+        <p className="ask-closed">
+          These are saved answers. Select a number to see its source. To ask your own questions,{" "}
+          <a href={REPO_URL}>run the app</a>.
+        </p>
+      ) : (
       <form
         onSubmit={(e: FormEvent) => {
           e.preventDefault();
@@ -105,6 +111,7 @@ export default function Ask({ brief, onAnswered, onCite }: Props) {
           <ArrowUp aria-hidden="true" size={20} />
         </button>
       </form>
+      )}
     </aside>
   );
 }

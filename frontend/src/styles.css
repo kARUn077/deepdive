@@ -293,6 +293,17 @@ main:focus { outline: none; } /* focus target of the skip link only */
 
 .shell { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 
+/* Hosted demo */
+.demo-note { margin: auto 0 0; font-size: 13.5px; color: var(--on-folder); }
+.demo-note a { color: var(--marker); }
+.demo-lead { margin: 0 0 12px; font-weight: 700; }
+.sample { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; padding: 14px 16px; color: var(--ink); text-decoration: none; background: var(--wash); border: 1.5px solid transparent; border-radius: 10px; transition: border-color 0.16s ease; }
+.sample:hover { border-color: var(--folder); }
+.sample svg { flex-shrink: 0; color: var(--folder); }
+.sample span { display: block; font-size: 13.5px; color: var(--slate); }
+.sample strong { display: block; font-size: 16px; color: var(--ink); }
+.ask-closed { margin: 0; padding: 14px 20px 18px; font-size: 13.5px; color: var(--slate); }
+
 @media (max-width: 1180px) {
   .home { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; }
   .intro { width: 100%; }

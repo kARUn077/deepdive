@@ -1,6 +1,6 @@
 import { AudioLines, Download, Globe, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api, displayTitle, type Brief } from "./api";
+import { api, DEMO, displayTitle, type Brief } from "./api";
 import { openBrief } from "./App";
 import Ask from "./Ask";
 import Progress from "./Progress";
@@ -163,7 +163,7 @@ export default function BriefView({ id, onChange }: { id: string; onChange: () =
               Download
             </button>
           )}
-          {brief.status !== "running" && (
+          {!DEMO && brief.status !== "running" && (
             <button className="button ghost" onClick={remove}>
               <Trash2 aria-hidden="true" size={16} />
               Delete

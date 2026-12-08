@@ -1,0 +1,303 @@
+[
+ {
+  "id": "08cb8bc88457",
+  "kind": "recording",
+  "title": "Sample: Weekly Planning Call for Campus Food App",
+  "source": "sample.wav",
+  "status": "done",
+  "stage": "",
+  "detail": "",
+  "error": "",
+  "content": {
+   "summary": "Weekly planning meeting discussing the campus food ordering app pilot results, upcoming launch date, and critical bug fixes.\n\n* Pilot went well with 210 student orders.\n* Main complaint was lack of ready notifications.\n* Payment bug caused double charges on network drops.\n* Launch date moved to the 15th and scope reduced to two canteens.",
+   "action_items": [
+    {
+     "task": "Build the ready notification",
+     "owner": "Mira",
+     "deadline": "next Wednesday"
+    },
+    {
+     "task": "Fix the payment bug by sending one order key with every payment request",
+     "owner": "Arjun",
+     "deadline": "Friday"
+    },
+    {
+     "task": "Email the administration office about placing posters near the entrance",
+     "owner": "",
+     "deadline": "tomorrow"
+    }
+   ],
+   "decisions": [
+    "Move the launch date from the 1st of the month to the 15th",
+    "Start with only two canteens instead of all five",
+    "Do not release the app until the double charge payment bug is fixed"
+   ],
+   "open_questions": [
+    "Who will answer support messages in the first week?"
+   ],
+   "passages": [
+    {
+     "label": "0:00",
+     "url": "",
+     "text": "Thanks everyone. This is the weekly planning call for our campus food ordering app. Three things today, the release date, the payment bug, and feedback from the pilot. The pilot went well overall. 210 students placed an order. The most common complaint was that they could not tell when their food was ready. So we need a ready notification before launch. Can you own that, Mira? Yes. Mira will build the ready notification by next Wednesday. Good. Now the payment bug. Some students were charged twice when the network dropped. Arjun traced it to the retry logic. The fix is to send one order key with every payment request, so the server can ignore repeats. Arjun can finish it by Friday. That has to be done before we launch. We will not release with double charges."
+    },
+    {
+     "label": "0:57",
+     "url": "",
+     "text": "Agreed. What about the release date? Let us move the launch from the first of the month to the 15th. That gives us time to test both changes. Fine, the 15th it is. We also decided to start with only two canteens, not all five. Yes, two canteens first. One thing still open is who will answer support messages in the first week. I do not know yet. We also need to ask the college whether we can put posters near the entrance. I will email the administration office about the posters tomorrow. Thanks, that is everything."
+    }
+   ]
+  },
+  "created_at": "2026-12-08T18:12:53.948268+00:00",
+  "messages": [
+   {
+    "role": "user",
+    "text": "What has to happen before launch?",
+    "citations": []
+   },
+   {
+    "role": "assistant",
+    "text": "Before launch, the following must happen:\n* Testing both changes, enabled by moving the release date to the 15th [1].\n* Mira will build a ready notification by next Wednesday to address students not knowing when their food is ready [2].\n* Arjun must finish the fix for the payment bug (sending one order key with every payment request to prevent double charges) by Friday, as the app will not be released with double charges [2].",
+    "citations": [
+     {
+      "n": 1,
+      "passage": 1
+     },
+     {
+      "n": 2,
+      "passage": 0
+     }
+    ]
+   },
+   {
+    "role": "user",
+    "text": "Who owns each task?",
+    "citations": []
+   },
+   {
+    "role": "assistant",
+    "text": "Based on the provided passages, here is who owns each task:\n\n* **Build the ready notification:** Mira [1]\n* **Finish the payment bug fix:** Arjun [1]\n* **Email the college administration office about putting posters near the entrance:** The speaker who offered to do so (the text does not name this person) [2] \n* **Answer support messages in the first week:** This task is still open and unassigned (\"I do not know yet\") [2].",
+    "citations": [
+     {
+      "n": 1,
+      "passage": 0
+     },
+     {
+      "n": 2,
+      "passage": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "91bd93e7a843",
+  "kind": "research",
+  "title": "How do solid state batteries differ from lithium ion?",
+  "source": "How do solid state batteries differ from lithium ion?",
+  "status": "done",
+  "stage": "",
+  "detail": "",
+  "error": "",
+  "content": {
+   "report": "## Introduction\n\nThe energy storage landscape is currently experiencing a technological evolution, driven by the comparison between traditional lithium-ion batteries and emerging solid-state alternatives. While lithium-ion batteries have long dominated consumer electronics, electric vehicles (EVs), and renewable systems due to their scalability, solid-state batteries represent a forward-looking advancement [1, 2]. The most fundamental distinction between the two lies in their internal composition: traditional lithium-ion batteries rely on volatile organic liquid or gel electrolytes to transport ions, whereas solid-state batteries employ solid materials—such as ceramics, glass, or polymers—to perform this function [1, 2, 6]. This difference in material architecture heavily influences their performance, safety profiles, manufacturing complexity, and commercial viability [1, 2].\n\n## Key findings\n\n### Electrolyte Composition and Safety Profiles\nThe core physical difference between the two technologies is the nature of the electrolyte. Lithium-ion batteries use liquid or gel electrolytes that are flammable, volatile, and prone to overheating under extreme conditions, which can lead to thermal runaway, fires, or explosions [1, 2, 6]. In contrast, solid-state batteries utilize solid electrolytes composed of ceramics, sulfides, oxides, or solid polymers [1, 6]. Because these solid structures are non-flammable and non-volatile, they eliminate fluid leakage risks and drastically reduce the probability of thermal incidents, offering superior safety and thermal stability [1, 6].\n\n### Energy Density and Performance Potential\nSolid-state batteries provide a significantly higher energy density than traditional lithium-ion counterparts [1, 2, 8]. This advantage stems largely from their design capacity to use lithium metal anodes instead of the conventional carbon-based or graphite anodes found in standard lithium-ion cells [5, 8]. By packing up to twice as much energy into a smaller, lighter footprint, solid-state technology can substantially extend the driving range of electric vehicles—potentially by 50% to 100%—while enabling faster charging rates and longer overall lifespans due to slower component degradation [1, 3, 4, 5].\n\n### Manufacturing Complexity and Commercial Availability\nDespite their performance benefits, solid-state batteries face severe barriers to mass adoption. Lithium-ion batteries benefit from decades of optimization, established global infrastructure, and economies of scale that keep production costs low [1, 2, 6]. Conversely, solid-state batteries are hindered by high manufacturing complexity, the expense of high-purity materials, and technical hurdles such as high interfacial resistance and the brittleness of solid electrolytes [1]. Consequently, lithium-ion batteries continue to dominate the commercial market, while solid-state batteries remain limited by early-stage production challenges and lower manufacturing yield standards [1, 2].\n\n## Conclusion\n\nSolid-state and lithium-ion batteries each offer distinct trade-offs that dictate their current and future roles in energy storage. Solid-state technology brings transformative advantages, including superior energy density, faster charging speeds, and a vastly safer, non-flammable architecture [1, 3, 4]. However, high manufacturing costs, material brittleness, and scalable production hurdles mean that lithium-ion batteries will likely retain their market dominance for the near term [1, 2, 4]. Ultimately, both technologies are critical to shaping the future of global electrification and energy storage [1].",
+   "review": {
+    "score": 7,
+    "strengths": [
+     "Clear and logical structure that facilitates easy comparison",
+     "Effective synthesis of core technical distinctions between the two battery types",
+     "Objective tone that appropriately balances potential benefits with realistic commercial constraints"
+    ],
+    "improvements": [
+     "Incorporate specific quantitative metrics for energy density (Wh/kg) to provide concrete evidence",
+     "Discuss the current stage of maturity for specific solid-state electrolytes (e.g., sulfide vs. oxide) to show deeper technical nuance",
+     "Address the impact of the supply chain, particularly the sourcing of lithium, which remains a constant factor regardless of electrolyte type"
+    ],
+    "verdict": "The report provides a competent and concise overview of the comparative landscape of battery technologies, though it would benefit from more granular technical data to move beyond high-level observations."
+   },
+   "sources": [
+    {
+     "n": 1,
+     "url": "https://www.large-battery.com/blog/solid-state-vs-lithium-ion-batteries",
+     "title": "Solid State Batteries vs Lithium Ion Batteries Explained — Large Battery",
+     "read": true
+    },
+    {
+     "n": 2,
+     "url": "https://www.alsym.com/blog/solid-state-batteries-vs-lithium-ion-batteries-whats-the-difference",
+     "title": "Solid-state vs lithium-ion batteries",
+     "read": true
+    },
+    {
+     "n": 3,
+     "url": "https://www.britannica.com/technology/solid-state-battery",
+     "title": "Solid-state battery | Definition, History, & Facts | Britannica",
+     "read": false
+    },
+    {
+     "n": 4,
+     "url": "https://poweringautos.com/what-is-a-solid-state-battery-vs-lithium-ion",
+     "title": "Solid State Battery vs Lithium Ion: Key Differences, Advantages, and Future Potential – PoweringAutos",
+     "read": false
+    },
+    {
+     "n": 5,
+     "url": "https://ev-lectron.com/en-ca/blogs/blog/solid-state-battery-vs-lithium-ion-the-technology-of-the-future",
+     "title": "Solid State vs Lithium Ion: EV Battery Tech Outlook — Lectron EV",
+     "read": false
+    },
+    {
+     "n": 6,
+     "url": "https://wesbattery.com/guides-solid-state-battery-vs-lithium-ion",
+     "title": "Solid State Battery vs Lithium Ion: Complete Technical Comparison",
+     "read": false
+    },
+    {
+     "n": 7,
+     "url": "https://wesbattery.com/ru/guides-solid-state-battery-vs-lithium-ion",
+     "title": "Solid State Battery vs Lithium Ion: Complete Technical Comparison",
+     "read": false
+    },
+    {
+     "n": 8,
+     "url": "https://en.wikipedia.org/wiki/Solid-state_battery",
+     "title": "Solid-state battery",
+     "read": false
+    }
+   ],
+   "passages": [
+    {
+     "label": "Solid State Batteries vs Lithium Ion Batteries Explained — Large Battery",
+     "url": "https://www.large-battery.com/blog/solid-state-vs-lithium-ion-batteries",
+     "text": "Solid State Batteries vs Lithium Ion Batteries Explained — Large Battery Skip to content Solid State Batteries vs Lithium Ion Batteries Explained February 28, 2025 Dr. Lee PAN Doctor of Science from Hubei University, Postdoctoral Fellow in Materials Science and Engineering from…"
+    },
+    {
+     "label": "Solid State Batteries vs Lithium Ion Batteries Explained — Large Battery",
+     "url": "https://www.large-battery.com/blog/solid-state-vs-lithium-ion-batteries",
+     "text": "of a solid-state battery involves lithium ions traveling through the solid electrolyte during charging and discharging. This process eliminates the need for flammable liquid electrolytes, enhancing safety. However, challenges like high interfacial resistance between the cathode…"
+    },
+    {
+     "label": "Solid State Batteries vs Lithium Ion Batteries Explained — Large Battery",
+     "url": "https://www.large-battery.com/blog/solid-state-vs-lithium-ion-batteries",
+     "text": "energy in a smaller space. This makes them ideal for applications like electric vehicles, where extended range is crucial. Improved Safety and Thermal Stability The solid electrolyte in these batteries significantly reduces the risk of thermal runaway, a common cause of fires in…"
+    },
+    {
+     "label": "Solid State Batteries vs Lithium Ion Batteries Explained — Large Battery",
+     "url": "https://www.large-battery.com/blog/solid-state-vs-lithium-ion-batteries",
+     "text": "and Development Significant investment is required to overcome technical challenges and optimize performance. Economies of Scale Limited production volumes currently prevent cost reductions associated with large-scale manufacturing. Limited Commercial Availability Currently,…"
+    },
+    {
+     "label": "Solid State Batteries vs Lithium Ion Batteries Explained — Large Battery",
+     "url": "https://www.large-battery.com/blog/solid-state-vs-lithium-ion-batteries",
+     "text": "components is still a work in progress. These issues lead to performance degradation and higher production costs. What Is a Lithium-Ion Battery? Lithium-ion batteries are the most widely used rechargeable batteries today. You can find them in smartphones, laptops, electric…"
+    },
+    {
+     "label": "Solid-state vs lithium-ion batteries",
+     "url": "https://www.alsym.com/blog/solid-state-batteries-vs-lithium-ion-batteries-whats-the-difference",
+     "text": "Solid-state vs lithium-ion batteries Skip to content Solid-State Battery vs Lithium-Ion: What’s the Difference? Last updated: June 15, 2026 In this post, you’ll learn: Traditional battery manufacturing remains tethered to conventional lithium-ion designs, which utilize volatile…"
+    },
+    {
+     "label": "Solid-state vs lithium-ion batteries",
+     "url": "https://www.alsym.com/blog/solid-state-batteries-vs-lithium-ion-batteries-whats-the-difference",
+     "text": "technology claims to improve energy density metrics on paper, it remains locked in early-stage laboratory cycles, facing extreme mass-production scalability barriers, severe layer-delamination under pressure, and high manufacturing complexity. Transitioning to a validated,…"
+    },
+    {
+     "label": "Solid-state vs lithium-ion batteries",
+     "url": "https://www.alsym.com/blog/solid-state-batteries-vs-lithium-ion-batteries-whats-the-difference",
+     "text": "instead of a liquid , resulting in a lighter overall weight and higher energy density. Energy Density : Solid-State Battery : These can pack up to twice as much energy as lithium-ion batteries, especially when replacing the anode with a smaller alternative. Lithium-Ion Battery :…"
+    },
+    {
+     "label": "Solid-state battery | Definition, History, & Facts | Britannica",
+     "url": "https://www.britannica.com/technology/solid-state-battery",
+     "text": "# Solid-state battery\nSolid-state batteries enhance electronic device performance through several key advantages. They offer greater durability, higher energy capacity, and faster charging rates compared to lithium-ion batteries. Their increased density allows them to store more…"
+    },
+    {
+     "label": "Solid State Battery vs Lithium Ion: Key Differences, Advantages, and Future Potential – PoweringAutos",
+     "url": "https://poweringautos.com/what-is-a-solid-state-battery-vs-lithium-ion",
+     "text": "Solid-state batteries use solid electrolytes, whereas lithium-ion batteries use liquid electrolytes. Solid-state batteries provide higher energy density, better safety, and faster charging. They are lighter and more promising for electric vehicles. However, their higher cost and…"
+    },
+    {
+     "label": "Solid State vs Lithium Ion: EV Battery Tech Outlook — Lectron EV",
+     "url": "https://ev-lectron.com/en-ca/blogs/blog/solid-state-battery-vs-lithium-ion-the-technology-of-the-future",
+     "text": "# Solid State Battery vs Lithium Ion - The Technology of the Future\n## Solid State Battery vs Lithium Ion: Key Differences\n- Solid electrolyte versus liquid electrolyte, making them generally lighter than traditional lithium-ion batteries.\n- Lithium metal anode versus…"
+    },
+    {
+     "label": "Solid State Battery vs Lithium Ion: Complete Technical Comparison",
+     "url": "https://wesbattery.com/guides-solid-state-battery-vs-lithium-ion",
+     "text": "# Solid State Battery vs Lithium Ion: Complete Technical Comparison\n## Fundamental Technology Differences\n### Electrolyte Composition: The Core Distinction\nIn contrast, solid state batteries employ solid ceramic, polymer, or composite materials as electrolytes. These solid…"
+    },
+    {
+     "label": "Solid State Battery vs Lithium Ion: Complete Technical Comparison",
+     "url": "https://wesbattery.com/ru/guides-solid-state-battery-vs-lithium-ion",
+     "text": "# Solid State Battery vs Lithium Ion: Complete Technical Comparison\n## Fundamental Technology Differences\n### Electrolyte Composition: The Core Distinction\nIn contrast, solid state batteries employ solid ceramic, polymer, or composite materials as electrolytes. These solid…"
+    },
+    {
+     "label": "Solid-state battery",
+     "url": "https://en.wikipedia.org/wiki/Solid-state_battery",
+     "text": "# Solid-state battery\n## Challenges\n### Mechanical failure\nThis higher cell pressure also has the added benefit of possibly mitigating void formation in the cathode.\n\n## Advantages\n\n### Improved energy density\n\nSolid-state batteries offer the potential for significantly higher…"
+    }
+   ]
+  },
+  "created_at": "2026-12-08T18:13:52.849990+00:00",
+  "messages": [
+   {
+    "role": "user",
+    "text": "What makes solid state batteries safer?",
+    "citations": []
+   },
+   {
+    "role": "assistant",
+    "text": "Solid-state batteries are safer due to the following factors:\n\n* **Solid Electrolyte:** They use a solid electrolyte instead of a volatile, flammable liquid electrolyte [1, 2, 3, 5], which eliminates gas venting issues and raw flammability [1, 5].\n* **Reduced Thermal Incidents:** The solid electrolyte significantly reduces the risk of thermal runaway and thermal incidents (such as overheating, swelling, and fires) that are common in lithium-ion batteries [1, 4].\n* **Physical Barrier:** The use of solid ceramic, polymer, or glass materials acts as a physical barrier against dendrite growth and cell short-circuiting [5].",
+    "citations": [
+     {
+      "n": 1,
+      "passage": 2
+     },
+     {
+      "n": 2,
+      "passage": 1
+     },
+     {
+      "n": 3,
+      "passage": 9
+     },
+     {
+      "n": 4,
+      "passage": 7
+     },
+     {
+      "n": 5,
+      "passage": 5
+     }
+    ]
+   },
+   {
+    "role": "user",
+    "text": "What is holding them back?",
+    "citations": []
+   },
+   {
+    "role": "assistant",
+    "text": "Based on the provided passages, solid-state batteries are held back by the following challenges:\n\n* **Technical and Manufacturing Complexity:** They face extreme mass-production scalability barriers, high manufacturing complexity [3], and limited production volumes that prevent economies of scale [1].\n* **Quality and Yield Issues:** Only 50–60% of produced solid-state cells meet quality standards, compared to 90% for lithium-ion batteries [1].\n* **Material Brittleness and Handling:** The brittleness of solid electrolytes complicates handling [1].\n* **Interface Instability:** Achieving stable interfaces between components is still a work in progress [1, 2]. They face high interfacial resistance and instability at the electrode-electrolyte interface [4], as well as severe layer-delamination under pressure [3].\n* **Performance Degradation and Cost:** Interfacial and scaling issues lead to performance degradation and higher production costs [1, 2]. \n* **Limited Commercial Availability:** Due to these hurdles, they are currently not widely available [1] and remain largely locked in early-stage laboratory cycles [3].",
+    "citations": [
+     {
+      "n": 1,
+      "passage": 3
+     },
+     {
+      "n": 2,
+      "passage": 4
+     },
+     {
+      "n": 3,
+      "passage": 6
+     },
+     {
+      "n": 4,
+      "passage": 1
+     }
+    ]
+   }
+  ]
+ }
+]

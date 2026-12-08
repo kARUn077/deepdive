@@ -6,3 +6,5 @@ data/
 node_modules/
 frontend/dist/
 .claude/
+frontend/dist-demo/
+.vercel
