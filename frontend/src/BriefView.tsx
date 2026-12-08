@@ -1,3 +1,4 @@
+import { AudioLines, Download, Globe, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, displayTitle, type Brief } from "./api";
 import { openBrief } from "./App";
@@ -7,10 +8,24 @@ import Prose from "./Prose";
 
 type Highlight = { tab: string; key: number } | null;
 
+const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
+
+const tabFromHash = () => window.location.hash.split("/")[3] ?? "";
+
+const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
+
 export default function BriefView({ id, onChange }: { id: string; onChange: () => void }) {
   const [brief, setBrief] = useState<Brief | null>(null);
   const [error, setError] = useState("");
-  const [tab, setTab] = useState("");
+  const [tab, setTabState] = useState(tabFromHash);
+  // The open tab lives in the URL, so it survives a refresh and can be shared.
+  const setTab = useCallback(
+    (name: string) => {
+      setTabState(name);
+      window.history.replaceState(null, "", `#/brief/${id}/${name}`);
+    },
+    [id],
+  );
   const [highlight, setHighlight] = useState<Highlight>(null);
   const marked = useRef<HTMLLIElement>(null);
 
@@ -43,11 +58,16 @@ export default function BriefView({ id, onChange }: { id: string; onChange: () =
   }, [brief?.status, onChange]);
 
   useEffect(() => {
-    marked.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    marked.current?.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
   }, [highlight, tab]);
 
   if (!brief) {
-    return <main className="workspace">{error && <p className="notice">{error}</p>}</main>;
+    return (
+      <main className="workspace" id="main" tabIndex={-1}>
+        {error ? <p className="notice" role="alert">{error}</p> : <p className="loading">Loading…</p>}
+      </main>
+    );
   }
 
   const { content } = brief;
@@ -55,7 +75,7 @@ export default function BriefView({ id, onChange }: { id: string; onChange: () =
   const tabs = research
     ? ["Report", "Review", "Sources", "Passages"]
     : ["Summary", "Actions", "Transcript"];
-  const current = tab || tabs[0];
+  const current = tabs.includes(tab) ? tab : tabs[0];
   const evidenceTab = research ? "Passages" : "Transcript";
 
   function show(target: string, key: number) {
@@ -110,18 +130,42 @@ export default function BriefView({ id, onChange }: { id: string; onChange: () =
       <p className="muted">{empty}</p>
     );
 
+  function arrowKeys(event: React.KeyboardEvent<HTMLDivElement>) {
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    const next = tabs[(tabs.indexOf(current) + step + tabs.length) % tabs.length];
+    setTab(next);
+    setHighlight(null);
+    document.getElementById(`tab-${next}`)?.focus();
+  }
+
+  const KindIcon = research ? Globe : AudioLines;
+
   return (
-    <main className="workspace">
+    <main className="workspace" id="main" tabIndex={-1}>
       <header>
-        <h1>{displayTitle(brief.title)}</h1>
+        <div className="heading">
+          <h1>{displayTitle(brief.title)}</h1>
+          <p className="facts">
+            <span>
+              <KindIcon aria-hidden="true" size={15} />
+              {research ? "Topic research" : "Recording"}
+            </span>
+            <span>{dateFormat.format(new Date(brief.created_at))}</span>
+            {content.sources && <span>{count(content.sources.length, "source")}</span>}
+            {content.action_items && <span>{count(content.action_items.length, "action item")}</span>}
+          </p>
+        </div>
         <div className="actions">
           {brief.status === "done" && (
             <button className="button" onClick={download}>
+              <Download aria-hidden="true" size={16} />
               Download
             </button>
           )}
           {brief.status !== "running" && (
             <button className="button ghost" onClick={remove}>
+              <Trash2 aria-hidden="true" size={16} />
               Delete
             </button>
           )}
@@ -129,12 +173,15 @@ export default function BriefView({ id, onChange }: { id: string; onChange: () =
       </header>
 
       {brief.status === "done" && (
-        <div className="tabs" role="tablist">
+        <div className="tabs" role="tablist" onKeyDown={arrowKeys}>
           {tabs.map((name) => (
             <button
               key={name}
               role="tab"
+              id={`tab-${name}`}
+              aria-controls="panel"
               aria-selected={name === current}
+              tabIndex={name === current ? 0 : -1}
               onClick={() => {
                 setTab(name);
                 setHighlight(null);
@@ -163,7 +210,7 @@ export default function BriefView({ id, onChange }: { id: string; onChange: () =
           )}
 
           {brief.status === "done" && (
-            <article role="tabpanel">
+            <article role="tabpanel" id="panel" aria-labelledby={`tab-${current}`}>
               {current === "Report" && (
                 <Prose text={content.report ?? ""} onCite={(n) => show("Sources", n)} />
               )}

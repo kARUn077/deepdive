@@ -1,3 +1,4 @@
+import { AudioLines, Globe, Plus } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { api, displayTitle, type BriefSummary, type Health } from "./api";
 import BriefView from "./BriefView";
@@ -29,11 +30,22 @@ export default function App() {
 
   return (
     <div className="shell">
+      <a
+        className="skip"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault(); // the hash is used for routing
+          document.getElementById("main")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
       <nav className="library" aria-label="Your briefs">
-        <a className="wordmark" href="#">
+        <a className="wordmark" href="#" translate="no">
           DeepDive AI
         </a>
         <button className="button primary" onClick={() => openBrief(null)}>
+          <Plus aria-hidden="true" size={18} />
           New brief
         </button>
         {briefs.length === 0 ? (
@@ -48,7 +60,14 @@ export default function App() {
                 >
                   <span className="item-title">{displayTitle(brief.title)}</span>
                   <span className="item-meta">
-                    {brief.kind === "research" ? "Topic" : "Recording"}
+                    <span>
+                      {brief.kind === "research" ? (
+                        <Globe aria-hidden="true" size={13} />
+                      ) : (
+                        <AudioLines aria-hidden="true" size={13} />
+                      )}
+                      {brief.kind === "research" ? "Topic" : "Recording"}
+                    </span>
                     {brief.status === "failed" && <em className="bad">Failed</em>}
                     {(brief.status === "running" || brief.status === "queued") && (
                       <em className="busy">Working</em>

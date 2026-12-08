@@ -1,3 +1,4 @@
+import { AudioLines, Globe, LoaderCircle, Upload } from "lucide-react";
 import { type DragEvent, type FormEvent, useState } from "react";
 import { api, type Health, type Kind } from "./api";
 import { openBrief } from "./App";
@@ -18,11 +19,23 @@ export default function NewBrief({ health }: { health: Health | null }) {
       ].filter(Boolean)
     : [];
 
-  const ready = kind === "research" ? text.trim().length >= 3 : file !== null || text.trim() !== "";
+  /** What still needs doing before the form can be sent, if anything. */
+  function problem() {
+    if (kind === "research") return text.trim().length < 3 ? "Type a topic of at least 3 characters." : "";
+    if (file) return "";
+    return /^https?:\/\/\S+$/.test(text.trim())
+      ? ""
+      : "Paste a video link that starts with http, or choose a file.";
+  }
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    setError("");
+    const missingInput = problem();
+    setError(missingInput);
+    if (missingInput) {
+      document.getElementById(kind === "research" ? "topic" : "link")?.focus();
+      return;
+    }
     setSending(true);
     try {
       const { id } =
@@ -53,22 +66,24 @@ export default function NewBrief({ health }: { health: Health | null }) {
   }
 
   return (
-    <main className="home">
+    <main className="home" id="main" tabIndex={-1}>
       <section className="intro">
         <h1>
           <span>Hours of material.</span> <span>One page to read.</span>
         </h1>
         <p className="lede">
-          Give DeepDive AI a recording or a topic. It writes the brief and shows you where every answer
+          Give <span translate="no">DeepDive AI</span> a recording or a topic. It writes the brief and shows you where every answer
           came from.
         </p>
 
-        <form className="composer" onSubmit={submit}>
+        <form className="composer" onSubmit={submit} noValidate>
           <div className="switch" role="group" aria-label="Start from">
             <button type="button" aria-pressed={kind === "recording"} onClick={() => switchTo("recording")}>
+              <AudioLines aria-hidden="true" size={18} />
               A recording
             </button>
             <button type="button" aria-pressed={kind === "research"} onClick={() => switchTo("research")}>
+              <Globe aria-hidden="true" size={18} />
               A topic
             </button>
           </div>
@@ -76,17 +91,18 @@ export default function NewBrief({ health }: { health: Health | null }) {
           <div className="fields">
             {kind === "research" ? (
               <>
-                <label htmlFor="topic">What should we research?</label>
+                <label htmlFor="topic">What do you want researched?</label>
                 <input
                   id="topic"
+                  name="topic"
+                  autoComplete="off"
                   value={text}
                   maxLength={300}
                   onChange={(e) => setText(e.target.value)}
-                  placeholder="How are small language models used on phones?"
-                  autoFocus
+                  placeholder="How are small language models used on phones…"
                 />
                 <p className="hint">
-                  Four agents take turns: one searches, one reads, one writes and one reviews.
+                  4 agents take turns: search, read, write and review.
                 </p>
               </>
             ) : (
@@ -94,7 +110,10 @@ export default function NewBrief({ health }: { health: Health | null }) {
                 <label htmlFor="link">Video link</label>
                 <input
                   id="link"
+                  name="link"
                   type="url"
+                  autoComplete="off"
+                  spellCheck={false}
                   value={text}
                   onChange={(e) => {
                     setText(e.target.value);
@@ -113,12 +132,14 @@ export default function NewBrief({ health }: { health: Health | null }) {
                 >
                   <input
                     type="file"
+                    name="file"
                     accept="audio/*,video/*,.mkv"
                     onChange={(e) => {
                       setFile(e.target.files?.[0] ?? null);
                       setText("");
                     }}
                   />
+                  <Upload aria-hidden="true" size={20} />
                   {file ? <strong>{file.name}</strong> : "Or drop an audio or video file here"}
                 </label>
                 <p className="hint">
@@ -140,7 +161,8 @@ export default function NewBrief({ health }: { health: Health | null }) {
               </p>
             )}
 
-            <button className="button primary large" disabled={!ready || sending || missing.length > 0}>
+            <button className="button primary large" disabled={sending || missing.length > 0}>
+              {sending && <LoaderCircle aria-hidden="true" size={18} className="spin" />}
               {sending ? "Starting…" : "Create brief"}
             </button>
           </div>

@@ -1,3 +1,4 @@
+import { ArrowUp } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { api, type Brief } from "./api";
 import Prose from "./Prose";
@@ -44,7 +45,7 @@ export default function Ask({ brief, onAnswered, onCite }: Props) {
       <div className="thread" aria-live="polite">
         {brief.messages.length === 0 && !pending && (
           <>
-            <p className="muted">Answers come only from this brief's own material.</p>
+            <p className="muted">Answers come only from this brief’s own material.</p>
             {suggestions.map((s) => (
               <button key={s} className="suggestion" onClick={() => send(s)}>
                 {s}
@@ -93,13 +94,15 @@ export default function Ask({ brief, onAnswered, onCite }: Props) {
       >
         <input
           aria-label="Your question"
+          name="question"
+          autoComplete="off"
           value={question}
           maxLength={2000}
           onChange={(e) => setQuestion(e.target.value)}
-          placeholder="Ask a question"
+          placeholder="What was the main point…"
         />
-        <button className="button primary" disabled={!question.trim() || !!pending}>
-          Ask
+        <button className="button primary send" aria-label="Ask" disabled={!!pending}>
+          <ArrowUp aria-hidden="true" size={20} />
         </button>
       </form>
     </aside>

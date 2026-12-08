@@ -84,7 +84,7 @@ input:not([type="file"]) {
   border: 1.5px solid #bcc2e3;
   border-radius: 8px;
 }
-input::placeholder { color: #7e85a8; }
+input::placeholder { color: #666e93; }
 
 .notice { margin: 0 0 16px; padding: 13px 15px; color: var(--ink); background: #fdeeea; border-radius: 8px; box-shadow: inset 4px 0 var(--alert); }
 
@@ -234,7 +234,7 @@ button.cite { cursor: pointer; }
 /* Waiting */
 .progress { padding-top: 12px; }
 .track { display: flex; gap: 5px; margin: 0 0 40px; padding: 0; list-style: none; }
-.track li { flex: 1; padding-top: 12px; font-weight: 700; color: #7e85a8; border-top: 8px solid var(--wash); }
+.track li { flex: 1; padding-top: 12px; font-weight: 700; color: var(--slate); border-top: 8px solid var(--wash); }
 .track li.past { color: var(--ink); border-color: var(--folder); }
 .track li.now { color: var(--ink); border-color: var(--marker); }
 .percent { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 12px; color: var(--slate); }
@@ -255,10 +255,55 @@ button.cite { cursor: pointer; }
 .message.assistant { padding: 0 14px; font: 16px/1.55 var(--read); background: var(--sheet); border-radius: 14px 14px 14px 3px; overflow: hidden; }
 .ask form { display: flex; gap: 8px; padding: 14px 16px 16px; }
 
+/* Interaction */
+a, button, input, label { touch-action: manipulation; -webkit-tap-highlight-color: #ffde3d55; }
+.button, .switch button, .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; }
+.button, .switch button, .tabs button, .suggestion, .library li a, .dropzone, input {
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+button.cite:hover { background: var(--ink); color: var(--marker); }
+input:not([type="file"]):hover { border-color: var(--folder); }
+.dropzone:hover { border-color: var(--folder); }
+.dropzone svg { display: block; margin: 0 auto 6px; color: var(--folder); }
+.button.send { width: 48px; flex-shrink: 0; padding: 0; }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 10; padding: 10px 16px; font-weight: 700; color: var(--ink); background: var(--marker); border-radius: 8px; }
+.skip:focus { top: 12px; }
+main:focus { outline: none; } /* focus target of the skip link only */
+
+.item-meta > span { display: inline-flex; align-items: center; gap: 5px; }
+.heading { flex: 1 1 320px; min-width: 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0 0; font-size: 13.5px; color: var(--on-folder); font-variant-numeric: tabular-nums; }
+.facts span { display: inline-flex; align-items: center; gap: 6px; }
+.loading { color: var(--sheet); }
+
+/* Long transcripts only lay out what is on screen */
+.evidence li { content-visibility: auto; contain-intrinsic-size: auto 90px; }
+
+/* Interactive example */
+.raw p { transition: opacity 0.16s ease; }
+.raw p.dim { opacity: 0.35; }
+.raw p.lit mark { box-shadow: 0 0 0 3px var(--ink); }
+.note ul { padding-left: 0; list-style: none; }
+.note li button { display: block; width: 100%; padding: 6px 8px; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.note li button:hover, .note li button[aria-pressed="true"] { background: var(--wash); }
+.note li { margin-bottom: 2px; }
+
+.shell { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
 @media (max-width: 1180px) {
   .home { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; }
   .intro { width: 100%; }
-  .sheet.split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 40%); }
+  .sheet.split { grid-template-columns: minmax(0, 1fr) 290px; }
+  .page { padding-inline: 24px; }
+}
+@media (max-width: 960px) {
+  .sheet.split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 45%); }
+}
+@media (max-width: 1100px) {
+  .shell { grid-template-columns: 216px minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   .shell { display: block; height: auto; min-height: 100dvh; }
