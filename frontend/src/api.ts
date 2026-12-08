@@ -58,7 +58,6 @@ export interface Brief extends BriefSummary {
 export interface Health {
   gemini: boolean;
   tavily: boolean;
-  transcriber: "local" | "gemini";
 }
 
 /** A link brief is named after its URL until the video title is known. */

@@ -1,19 +1,16 @@
-import base64
 import logging
-import os
-import secrets
 import shutil
 from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import urlparse
 
-from fastapi import FastAPI, File, HTTPException, Request, Response, UploadFile
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import config, db, jobs, retrieval, transcribe
+from . import config, db, jobs, retrieval
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 log = logging.getLogger(__name__)
@@ -23,41 +20,22 @@ MEDIA_TYPES = {".mp3", ".mp4", ".m4a", ".wav", ".webm", ".mkv", ".mov", ".ogg", 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    if os.getenv("RENDER") and not config.APP_PASSWORD:
-        raise RuntimeError("Set APP_PASSWORD before putting the app online.")
     db.init()
     yield
 
 
 app = FastAPI(title="DeepDive AI", lifespan=lifespan)
-# Rejecting unknown Host headers blocks DNS-rebinding attacks.
-app.add_middleware(
-    TrustedHostMiddleware,
-    allowed_hosts=["localhost", "127.0.0.1", "testserver", *config.ALLOWED_HOSTS],
-)
-
-
-def has_password(request: Request) -> bool:
-    scheme, _, value = request.headers.get("authorization", "").partition(" ")
-    if scheme.lower() != "basic":
-        return False
-    try:
-        password = base64.b64decode(value).decode().partition(":")[2]
-    except ValueError:
-        return False
-    return secrets.compare_digest(password.encode(), config.APP_PASSWORD.encode())
+# The app is for local use. Rejecting other Host headers blocks DNS-rebinding attacks.
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 
 
 @app.middleware("http")
-async def guard(request: Request, call_next):
-    # Another website must not be able to act through a signed-in browser.
+async def block_other_sites(request: Request, call_next):
+    # A web page you happen to be visiting must not be able to post to this local app.
     origin = request.headers.get("origin")
     if request.method not in ("GET", "HEAD") and origin:
         if urlparse(origin).netloc != request.headers.get("host"):
             return JSONResponse({"detail": "Cross-site request blocked."}, status_code=403)
-    # The health check stays open for the hosting service.
-    if config.APP_PASSWORD and request.url.path != "/api/health" and not has_password(request):
-        return Response(status_code=401, headers={"WWW-Authenticate": 'Basic realm="DeepDive AI"'})
     return await call_next(request)
 
 
@@ -91,7 +69,6 @@ def health():
     return {
         "gemini": config.has_key("GOOGLE_API_KEY"),
         "tavily": config.has_key("TAVILY_API_KEY"),
-        "transcriber": transcribe.engine(),
     }
 
 

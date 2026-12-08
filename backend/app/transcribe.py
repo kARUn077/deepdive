@@ -1,15 +1,11 @@
-"""English speech-to-text: local faster-whisper, or Gemini where there is no GPU."""
+"""Local English speech-to-text with faster-whisper."""
 
 import gc
 import logging
 import os
 import sys
-import time
-from importlib.util import find_spec
 from pathlib import Path
 from typing import Callable
-
-from pydantic import BaseModel
 
 from . import config
 
@@ -54,67 +50,7 @@ def _run(path: str, device: str, model_name: str, on_progress: Callable[[str], N
         gc.collect()  # free GPU and system memory between jobs
 
 
-class Segment(BaseModel):
-    start: int  # seconds from the beginning
-    text: str
-
-
-MIME_TYPES = {
-    ".mp3": "audio/mp3", ".wav": "audio/wav", ".m4a": "audio/mp4", ".aac": "audio/aac",
-    ".ogg": "audio/ogg", ".flac": "audio/flac", ".webm": "audio/webm", ".mp4": "video/mp4",
-    ".mov": "video/quicktime", ".mkv": "video/x-matroska",
-}
-
-
-def engine() -> str:
-    if config.TRANSCRIBER in ("local", "gemini"):
-        return config.TRANSCRIBER
-    return "local" if find_spec("faster_whisper") else "gemini"
-
-
-def _gemini(path: str, on_progress: Callable[[str], None]) -> list[dict]:
-    from google import genai
-    from google.genai import types
-
-    client = genai.Client()
-    on_progress("Sending the audio to Gemini")
-    mime = MIME_TYPES.get(Path(path).suffix.lower(), "audio/mp4")
-    audio = client.files.upload(file=path, config={"mime_type": mime})
-    try:
-        while audio.state and audio.state.name == "PROCESSING":
-            time.sleep(3)
-            audio = client.files.get(name=audio.name)
-
-        on_progress("Gemini is transcribing")
-        settings = types.GenerateContentConfig(
-            response_mime_type="application/json", response_schema=list[Segment]
-        )
-        prompt = (
-            "Transcribe the speech word for word in English, in segments of one to three "
-            "sentences. start is the segment's position in seconds. Return an empty list if "
-            "there is no speech."
-        )
-        models = [config.FAST_MODEL, *config.BACKUP_MODELS]
-        for index, model in enumerate(models):
-            try:
-                response = client.models.generate_content(
-                    model=model, contents=[audio, prompt], config=settings
-                )
-                if response.parsed is None:
-                    raise RuntimeError("The transcript was cut off. Try a shorter recording.")
-                return [{"start": s.start, "text": s.text.strip()} for s in response.parsed]
-            except Exception:
-                if index == len(models) - 1:
-                    raise
-                log.warning("Transcription with %s failed, trying the next model", model, exc_info=True)
-        return []
-    finally:
-        client.files.delete(name=audio.name)  # do not leave the recording on Google's side
-
-
 def transcribe(path: str, on_progress: Callable[[str], None]) -> list[dict]:
-    if engine() == "gemini":
-        return _gemini(path, on_progress)
     _add_cuda_dlls()
     attempts = _attempts()
     for index, (device, model_name) in enumerate(attempts):

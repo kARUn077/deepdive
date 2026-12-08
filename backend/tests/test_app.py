@@ -92,14 +92,6 @@ def test_a_failed_review_keeps_the_report(monkeypatch):
     assert (result["report"], result["review"]) == ("report", None)
 
 
-def test_password_protects_everything_but_health(client, monkeypatch):
-    monkeypatch.setattr(config, "APP_PASSWORD", "s3cret")
-    assert client.get("/api/briefs").status_code == 401
-    assert client.get("/api/briefs", auth=("me", "wrong")).status_code == 401
-    assert client.get("/api/briefs", auth=("me", "s3cret")).status_code == 200
-    assert client.get("/api/health").status_code == 200
-
-
 def test_other_websites_cannot_post(client):
     response = client.post(
         "/api/briefs/research", json={"topic": "Anything"}, headers={"Origin": "https://evil.example"}

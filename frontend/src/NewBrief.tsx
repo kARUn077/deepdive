@@ -143,9 +143,7 @@ export default function NewBrief({ health }: { health: Health | null }) {
                   {file ? <strong>{file.name}</strong> : "Or drop an audio or video file here"}
                 </label>
                 <p className="hint">
-                  {health?.transcriber === "gemini"
-                    ? "English only, transcribed by Google Gemini. Short recordings work best, and video links may be blocked on this server."
-                    : "English only, transcribed on this computer. A one-hour recording can take around 20 minutes."}
+                  English only, transcribed on this computer. A one-hour recording can take around 20 minutes.
                 </p>
               </>
             )}

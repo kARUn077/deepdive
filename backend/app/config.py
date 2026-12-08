@@ -20,17 +20,6 @@ WHISPER_MODEL = os.getenv("WHISPER_MODEL", "large-v3-turbo")
 WHISPER_CPU_MODEL = os.getenv("WHISPER_CPU_MODEL", "small.en")
 WHISPER_DEVICE = os.getenv("WHISPER_DEVICE", "auto")
 
-# "local" uses Whisper on this machine, "gemini" sends audio to Google, "auto" picks local if installed.
-TRANSCRIBER = os.getenv("TRANSCRIBER", "auto")
-
-# Needed only when the app is reachable by other people.
-APP_PASSWORD = os.getenv("APP_PASSWORD", "")
-ALLOWED_HOSTS = [
-    h.strip()
-    for h in f"{os.getenv('ALLOWED_HOSTS', '')},{os.getenv('RENDER_EXTERNAL_HOSTNAME', '')}".split(",")
-    if h.strip()
-]
-
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "500"))
 
 

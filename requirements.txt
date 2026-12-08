@@ -12,5 +12,5 @@ tavily-python>=0.7
 beautifulsoup4>=4.12
 requests>=2.32
 
-google-genai>=1.0
+faster-whisper>=1.2
 yt-dlp[default]>=2026.1
