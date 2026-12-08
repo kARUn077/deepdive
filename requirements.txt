@@ -1,0 +1,16 @@
+fastapi>=0.115
+uvicorn>=0.34
+python-multipart>=0.0.20
+python-dotenv>=1.0
+
+langchain>=1.0,<2
+langchain-google-genai>=4.0
+langchain-chroma>=1.0,<2
+langchain-text-splitters>=1.0,<2
+
+tavily-python>=0.7
+beautifulsoup4>=4.12
+requests>=2.32
+
+google-genai>=1.0
+yt-dlp[default]>=2026.1
