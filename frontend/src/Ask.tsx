@@ -99,7 +99,7 @@ export default function Ask({ brief, onAnswered, onCite }: Props) {
           value={question}
           maxLength={2000}
           onChange={(e) => setQuestion(e.target.value)}
-          placeholder="What was the main point…"
+          placeholder="Ask anything…"
         />
         <button className="button primary send" aria-label="Ask" disabled={!!pending}>
           <ArrowUp aria-hidden="true" size={20} />
