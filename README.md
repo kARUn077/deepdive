@@ -2,6 +2,8 @@
 
 Turn a topic or a recording into a written brief, then question it. Every answer cites the passage it came from.
 
+**[Live demo](https://deepdive-orcin-mu.vercel.app)** with saved sample results. To create your own briefs, run the app on your computer.
+
 ![The DeepDive AI home screen](docs/home.png)
 
 ## What it does
