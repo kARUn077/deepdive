@@ -90,7 +90,7 @@ const json = (body: unknown): RequestInit => ({
 });
 
 /** The hosted demo has no server: it shows saved sample briefs and creates nothing. */
-export const DEMO = import.meta.env.MODE === "demo";
+export const DEMO = import.meta.env.DEEP_DIVE_DEMO === true;
 export const REPO_URL = "https://github.com/kARUn077/deepdive";
 
 const samples = () => import("./demo.json").then((m) => m.default as unknown as Brief[]);

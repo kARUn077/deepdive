@@ -11,8 +11,8 @@ if (backendUrl && (
 export const config = {
   framework: "vite",
   installCommand: "npm ci",
-  buildCommand: backend ? "npm run build" : "npm run build:demo",
-  outputDirectory: backend ? "dist" : "dist-demo",
+  buildCommand: "npm run build:vercel",
+  outputDirectory: "dist",
   rewrites: backend ? [{
     source: "/api/:path*",
     destination: `${backend.origin}/api/:path*`,
