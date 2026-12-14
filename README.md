@@ -94,6 +94,12 @@ cp .env.example .env   # then add your keys
 cd frontend; npm run dev      # with the API running on port 8000
 ```
 
+## Deploying the frontend on Vercel
+
+Use `frontend` as the Root Directory. The default build serves the sample briefs. To enable brief creation and Q&A, set `DOSSIER_BACKEND_URL` in Vercel to the HTTPS origin of a running FastAPI backend and redeploy. The build will select the live frontend and forward `/api` to that origin.
+
+Configure the backend with persistent storage and server-side `GOOGLE_API_KEY` and `TAVILY_API_KEY` values. Set `DOSSIER_ALLOWED_HOSTS` to the API hostname and `DOSSIER_ALLOWED_ORIGINS` to the Vercel site's HTTPS origin. Protect access to the hosted app and its API so users can only access briefs intended for them.
+
 ## Design notes
 
 - **Light on memory.** One job runs at a time, the speech model is released after each job, and embeddings come from an API, so PyTorch is not installed.
