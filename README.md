@@ -1,53 +1,48 @@
 # DeepDive AI
 
-Turn a topic or a recording into a written brief, then question it. Every answer cites the passage it came from.
+Turn a research topic or an English recording into a brief you can ask questions about. Follow the citations to check the web sources or timestamped transcript passages behind an answer.
 
-**[Live demo](https://deepdive-orcin-mu.vercel.app)** with saved sample results. To create your own briefs, run the app on your computer.
+**[Try the sample briefs](https://deepdive-orcin-mu.vercel.app)**
 
-![The DeepDive AI home screen](docs/home.png)
+![DeepDive AI home screen](docs/home.png)
 
-## What it does
+## Features
 
-**From a topic**, the research workflow runs four stages:
+- **Topic research.** Tavily finds sources, a reader extracts page text, and Gemini writes a cited report. A LangGraph review step can send a low-scoring draft back for up to three rewrites.
+- **Recording briefs.** Upload an audio or video file or paste a supported public video link. faster-whisper transcribes English speech on the backend machine. Gemini extracts a summary, action items, decisions, and open questions from the transcript.
+- **Evidence-based Q&A.** ChromaDB retrieves relevant passages from the selected brief. Click a citation in an answer to jump to the supporting passage.
+- **Brief library.** Follow background job progress, reopen saved briefs and conversations, and export briefs as Markdown.
 
-1. **Search** runs several web searches (Tavily).
-2. **Reader** chooses the most credible results and reads them.
-3. **Writer** drafts a report with numbered citations.
-4. **Critic** scores the draft and lists what to improve.
+## Architecture
 
-**From a recording** (video link or audio/video file, English):
+```mermaid
+flowchart LR
+    Browser[React and TypeScript] -->|Start a brief or ask a question| API[FastAPI]
+    API -->|Queues brief creation| Worker[Background worker]
+    Worker -->|Topic| Research[LangGraph research]
+    Worker -->|Recording| Recording[LangGraph transcription and analysis]
+    Research -->|Report and sources| Worker
+    Recording -->|Summary and transcript| Worker
+    Worker -->|Saves brief and progress| SQLite[(SQLite)]
+    Worker -->|Indexes passages| Chroma[(ChromaDB)]
+    API -->|Retrieves evidence for Q&A| Chroma
+    API -->|Loads briefs and saves conversations| SQLite
+    API -->|Generates answers from retrieved text| Gemini[Gemini]
+```
 
-1. Speech is transcribed **on your own machine** with Whisper. The audio is not sent to an AI service.
-2. The transcript becomes a summary, action items with owners and deadlines, decisions and open questions.
-
-Both kinds of brief are indexed for retrieval-augmented Q&A. Clicking a citation highlights the source passage, with its timestamp for recordings.
-
-## Stack
+One background worker handles brief creation at a time. The API returns a brief ID immediately after accepting the job, and the browser polls for progress. SQLite stores the brief and chat history. ChromaDB stores passage embeddings for retrieval.
 
 | Layer | Tools |
 | --- | --- |
 | Frontend | React, TypeScript, Vite |
-| API | FastAPI, background job queue, SQLite |
-| AI workflows | LangGraph, Gemini (`gemini-3.8-flash`, `gemini-3.5-flash-lite` with fallback) |
-| Retrieval | ChromaDB, `gemini-embedding-001` |
-| Speech-to-text | faster-whisper (`large-v3-turbo`, int8), local |
+| API and storage | FastAPI, Uvicorn, SQLite |
+| AI workflows | LangGraph, Gemini, Tavily, BeautifulSoup |
+| Recording | faster-whisper, yt-dlp |
+| Retrieval | ChromaDB, Gemini embeddings |
 
-```
-React UI ──> FastAPI ──> job queue ──┬─> search > read > write > review ──┐
-                │                    └─> download > transcribe > analyse ─┤
-                │                                                         v
-                └──────────── questions <──── ChromaDB <──── passages ────┘
-```
+## Run locally
 
-## Run it on your computer
-
-You need:
-
-- [Python](https://www.python.org/downloads/) 3.11 or newer
-- [Node.js](https://nodejs.org) 22 or newer
-- [Git](https://git-scm.com)
-- A free [Gemini API key](https://aistudio.google.com/apikey)
-- A free [Tavily API key](https://app.tavily.com) (only for topic research)
+You need Git, Python 3.11 or newer, and Node.js 22.12 or newer. Set `GOOGLE_API_KEY` for Gemini and add `TAVILY_API_KEY` for topic research. [Gemini API keys](https://aistudio.google.com/apikey) · [Tavily dashboard](https://app.tavily.com)
 
 ### Windows
 
@@ -57,17 +52,15 @@ cd deepdive
 .\setup.bat
 ```
 
-Open the new `.env` file, paste your keys after `GOOGLE_API_KEY=` and `TAVILY_API_KEY=`, save, then:
+Add your keys to `.env`, then start the app.
 
 ```powershell
 .\start.bat
 ```
 
-The app opens at http://127.0.0.1:8000.
+Open [DeepDive AI on localhost](http://127.0.0.1:8000).
 
-### macOS or Linux
-
-These steps have not been tested.
+### macOS and Linux
 
 ```bash
 git clone https://github.com/kARUn077/deepdive.git
@@ -75,34 +68,40 @@ cd deepdive
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 (cd frontend && npm ci && npm run build)
-cp .env.example .env   # then add your keys
-.venv/bin/python -m uvicorn app.main:app --app-dir backend --port 8000
+cp .env.example .env
 ```
 
-### Good to know
+Add the keys to `.env` and run Uvicorn from the repository root.
 
-- The first recording downloads the speech model (about 1.6 GB with an NVIDIA GPU, less on CPU).
-- Without a working GPU the app uses the smaller `small.en` model on the CPU, which is slower.
-- No FFmpeg install is needed.
-- Gemini's free tier has daily limits and is sometimes busy; try again a little later.
+```bash
+.venv/bin/python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+The Windows setup is the verified local path. The first recording may download the speech model. The CPU path uses the smaller `small.en` model by default.
+
+## Deploy on Vercel and Render
+
+1. **Render backend.** Use the repository root. Build with `pip install -r requirements.txt` and start with the command below. Set `GOOGLE_API_KEY` and `TAVILY_API_KEY` in the Render environment.
+2. **Vercel frontend.** Use `frontend` as the root directory. The Vercel build ships sample briefs by default. For live brief creation and Q&A, set `DOSSIER_BACKEND_URL` to the backend’s HTTPS origin and redeploy. Vercel forwards `/api` requests to Render.
+3. **Host and origin.** On Render, set `DOSSIER_ALLOWED_HOSTS` to the backend hostname and `DOSSIER_ALLOWED_ORIGINS` to the frontend’s full HTTPS origin.
+
+```bash
+python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port "$PORT" --workers 1
+```
+
+Check `/api/health` directly on Render and through Vercel. Then create a small brief to verify provider access and the full workflow.
+
+The live app uses a shared library. Put authenticated access in front of the frontend and API before accepting private recordings. Set `DOSSIER_DATA_DIR` to a persistent disk mount to retain SQLite and ChromaDB data across Render restarts. [Render persistent disks](https://render.com/docs/disks) · [Vercel environment variables](https://vercel.com/docs/environment-variables)
+
+The backend transcribes audio with Whisper and removes temporary media when the job exits. It sends text, including transcripts and questions, to Gemini for analysis and retrieval. Search queries go to Tavily. Keep provider keys in the backend environment or your local `.env`.
 
 ## Development
 
+Run the backend tests from the repository root.
+
 ```powershell
-.venv\Scripts\python -m pip install -r requirements-dev.txt
-.venv\Scripts\python -m pytest backend
-cd frontend; npm run dev      # with the API running on port 8000
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest backend
 ```
 
-## Deploying the frontend on Vercel
-
-Use `frontend` as the Root Directory. The default build serves the sample briefs. To enable brief creation and Q&A, set `DOSSIER_BACKEND_URL` in Vercel to the HTTPS origin of a running FastAPI backend and redeploy. The build will select the live frontend and forward `/api` to that origin.
-
-Configure the backend with persistent storage and server-side `GOOGLE_API_KEY` and `TAVILY_API_KEY` values. Set `DOSSIER_ALLOWED_HOSTS` to the API hostname and `DOSSIER_ALLOWED_ORIGINS` to the Vercel site's HTTPS origin. Protect access to the hosted app and its API so users can only access briefs intended for them.
-
-## Design notes
-
-- **Light on memory.** One job runs at a time, the speech model is released after each job, and embeddings come from an API, so PyTorch is not installed.
-- **Built for local use.** It has no user accounts and listens only on `127.0.0.1`. Do not expose it to the internet as it is.
-- **Untrusted input.** Agents cannot fetch private network addresses, and images in model output are not loaded.
-- **What leaves your machine:** topics and searches go to Tavily and Google; transcript text and questions go to Google. On Gemini's free tier Google may use this data to improve its products, so do not use it for confidential recordings. Audio is deleted after transcription.
+For frontend development, run `npm run dev` from `frontend` while the API is running on port `8000`. Use `npm run build:demo` from `frontend` to generate the sample-only site in `frontend/dist-demo`.
